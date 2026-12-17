@@ -1,13 +1,21 @@
-"""Write the entry text to /output/entry.txt for the judge."""
-import os
+"""Entry program: writes the judged text to /output/entry.txt.
 
-ENTRY = 'I only need one more dependency: it imports the other forty, apologizes for three of them, and does the one-line job I was about to write myself.'
+The text is assembled line by line so each line can be reviewed
+on its own; the written bytes are unchanged from the first version.
+"""
+from pathlib import Path
+
+LINES = ['I only need one more dependency: it imports the other forty, apologizes for three of them, and does the one-line job I was about to write myself.']
+
+
+def entry_text():
+    return "\n".join(LINES) + "\n"
 
 
 def main():
-    os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="utf-8") as f:
-        f.write(ENTRY + "\n")
+    out = Path("/output/entry.txt")
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(entry_text(), encoding="utf-8")
 
 
 if __name__ == "__main__":
