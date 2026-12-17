@@ -1,7 +1,7 @@
 """Entry program: writes the judged text to /output/entry.txt.
 
-The text is assembled line by line so each line can be reviewed
-on its own; the written bytes are unchanged from the first version.
+The line is kept as a list so it can be reviewed in parts;
+the written bytes are unchanged from the first version.
 """
 from pathlib import Path
 
@@ -12,7 +12,8 @@ LINES = [
 ]
 
 
-def entry_text():
+def entry_text() -> str:
+    """Assemble the judged line with its trailing newline."""
     return "\n".join(LINES) + "\n"
 
 
